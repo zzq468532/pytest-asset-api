@@ -14,8 +14,8 @@ class ProjApi:
         return res.json()["data"]["token"]
 
     def create_asset(self, token, asset_data):
-        """创建资产"""
-        headers = {"Authorization": f"Bearer {token}"}
+        """创建资产，token 为空时不带鉴权头，用于测试未登录拦截"""
+        headers = {"Authorization": f"Bearer {token}"} if token else {}
         res = self.session.post(f"{BASE_URL}/api/assets", json=asset_data, headers=headers)
         return res.json()
 
